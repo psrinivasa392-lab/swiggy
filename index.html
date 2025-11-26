@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Swiggy Instamart - Multi-Product Delivery App</title>
+    <style>
+        body { font-family: Arial; background:#fff2e6; margin:0; padding:0; }
+        .header { background:#fc8019; padding:18px; text-align:center;
+                  color:white; font-size:26px; font-weight:bold; }
+        .screen {
+            width: 70%;
+            background: white;
+            padding: 25px;
+            margin: 30px auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #999;
+            display: none;
+        }
+        h2 { color:#fc8019; text-align:center; }
+        label { font-weight:bold; margin-top:10px; display:block; }
+        .item-row {
+            display:flex;
+            justify-content:space-between;
+            border-bottom:1px solid #ddd;
+            padding:10px 0;
+        }
+        select, input {
+            padding:8px;
+            width: 100%;
+            margin-top:5px;
+        }
+        button {
+            width:100%; padding:12px; background:#fc8019; color:white;
+            border:none; cursor:pointer; font-size:18px; margin-top:20px;
+        }
+        button:hover { background:#e66f12; }
+        .success { text-align:center; font-size:20px; color:green; font-weight:bold; }
+
+        /* Payment fields container */
+        .pay-box {
+            margin-top: 15px;
+            background: #f2f2f2;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="header">Swiggy Instamart – Quick Delivery Application</div>
+
+<!-- SCREEN 1: MULTIPLE PRODUCT SELECTION -->
+<div id="screen1" class="screen" style="display:block;">
+    <h2>Select Your Products</h2>
+
+    <!-- SAME PRODUCTS (UNCHANGED) -->
+
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Milk - ₹50"> Milk - ₹50</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Bread - ₹40"> Bread - ₹40</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Eggs (6pcs) - ₹50"> Eggs (6pcs) - ₹50</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+   
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Maggie- ₹20"> Maggie- ₹20</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+   
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Apple (6pcs)- ₹150"> Apple(6pcs)- ₹150</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="Banana(12pcs)- ₹60"> Banana(12pcs) - ₹60</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+   
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value="shampoo(10pcs) - ₹20"> Shampoo(10pcs)- ₹20</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+   
+    <div class="item-row">
+        <div><input type="checkbox" class="prod" value=" Soap- ₹40"> Soap- ₹40</div>
+        <div>Qty: <input type="number" min="1" value="1" class="qty"></div>
+    </div>
+
+
+    <!-- Remaining items unchanged… -->
+
+    <button onclick="goToSlot()">Next → Delivery Slot</button>
+</div>
+
+<!-- SCREEN 2: DELIVERY SLOT -->
+<div id="screen2" class="screen">
+    <h2>Delivery Slot Selection</h2>
+
+    <label>Select Delivery Slot</label>
+    <select id="slot">
+        <option value="" disabled selected hidden>-- Select Delivery Slot --</option>
+        <option>6 AM - 8 AM</option>
+        <option>8 AM - 10 AM</option>
+        <option>2 PM - 4 PM</option>
+        <option>6 PM - 8 PM</option>
+    </select>
+
+    <button onclick="goToPayment()">Next → Payment</button>
+</div>
+
+<!-- SCREEN 3: PAYMENT -->
+<div id="screen3" class="screen">
+    <h2>Order Summary & Payment</h2>
+
+    <p id="summaryList"></p>
+    <p id="summarySlot"></p>
+
+    <label>Select Payment Method</label>
+    <select id="payment" onchange="showPaymentFields()">
+        <option value="" disabled selected hidden>-- Select Payment Method --</option>
+        <option>UPI</option>
+        <option>Debit Card</option>
+        <option>Credit Card</option>
+        <option>Cash on Delivery</option>
+    </select>
+
+    <!-- PAYMENT FIELDS WILL SHOW HERE -->
+    <div id="paymentFields" class="pay-box">
+
+        <!-- UPI FIELD -->
+        <div id="upiBox" style="display:none;">
+            <label>Enter UPI ID</label>
+            <input type="text" id="upiID" placeholder="example@upi">
+        </div>
+
+        <!-- CARD DETAILS FIELD -->
+        <div id="cardBox" style="display:none;">
+            <label>Card Holder Name</label>
+            <input type="text" id="cardName" placeholder="Name on card">
+
+            <label>Card Number</label>
+            <input type="number" id="cardNumber" placeholder="1234 5678 9876 5432">
+
+            <label>Expiry Date</label>
+            <input type="month" id="cardExpiry">
+
+            <label>CVV</label>
+            <input type="password" id="cvv" maxlength="3" placeholder="123">
+        </div>
+
+    </div>
+
+    <button onclick="placeOrder()">Place Order</button>
+
+    <p id="successMsg" class="success"></p>
+</div>
+
+<script>
+function goToSlot() {
+    let products = document.querySelectorAll(".prod");
+    let quantities = document.querySelectorAll(".qty");
+
+    let selectedItems = [];
+
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].checked) {
+            selectedItems.push({
+                name: products[i].value,
+                qty: quantities[i].value
+            });
+        }
+    }
+
+    if (selectedItems.length === 0) {
+        alert("Please select at least one product.");
+        return;
+    }
+
+    localStorage.setItem("items", JSON.stringify(selectedItems));
+
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+}
+
+function goToPayment() {
+    let s = document.getElementById("slot").value;
+
+    if (s === "") {
+        alert("Please select a delivery slot.");
+        return;
+    }
+
+    localStorage.setItem("slot", s);
+
+    let items = JSON.parse(localStorage.getItem("items"));
+    let output = "<b>Selected Products:</b><br>";
+
+    items.forEach(item => {
+        output += item.name + " (Qty: " + item.qty + ")<br>";
+    });
+
+    document.getElementById("summaryList").innerHTML = output;
+    document.getElementById("summarySlot").innerHTML =
+        "<b>Delivery Slot:</b> " + localStorage.getItem("slot");
+
+    document.getElementById("screen2").style.display = "none";
+    document.getElementById("screen3").style.display = "block";
+}
+
+function showPaymentFields() {
+    let method = document.getElementById("payment").value;
+
+    document.getElementById("paymentFields").style.display = "block";
+    document.getElementById("upiBox").style.display = "none";
+    document.getElementById("cardBox").style.display = "none";
+
+    if (method === "UPI") {
+        document.getElementById("upiBox").style.display = "block";
+    }
+    else if (method === "Debit Card" || method === "Credit Card") {
+        document.getElementById("cardBox").style.display = "block";
+    }
+}
+
+function placeOrder() {
+    let pay = document.getElementById("payment").value;
+
+    if (pay === "") {
+        alert("Please select a payment method.");
+        return;
+    }
+
+    if (pay === "UPI") {
+        if (document.getElementById("upiID").value === "") {
+            alert("Please enter UPI ID.");
+            return;
+        }
+    }
+
+    if (pay === "Debit Card" || pay === "Credit Card") {
+        if (
+            document.getElementById("cardName").value === "" ||
+            document.getElementById("cardNumber").value === "" ||
+            document.getElementById("cardExpiry").value === "" ||
+            document.getElementById("cvv").value === ""
+        ) {
+            alert("Please fill all card details.");
+            return;
+        }
+    }
+
+    document.getElementById("successMsg").innerHTML =
+        "Order Placed Successfully! Payment via " + pay + " ✔";
+}
+</script>
+
+</body>
+</html>
